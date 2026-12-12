@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CompFinder · competitions for school students</title>
+  <meta name="description" content="Find competitions you can actually enter, matched to your age, location and whether you prefer domestic or international.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="#find" aria-label="CompFinder home">
+        <span class="logo" aria-hidden="true">◎</span> CompFinder
+      </a>
+      <nav aria-label="Main">
+        <a href="#find" data-route="find">Find</a>
+        <a href="#saved" data-route="saved">Saved <span id="saved-count" class="count" hidden></span></a>
+        <a href="#settings" data-route="settings">Settings</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="view-find" hidden>
+      <div class="hero">
+        <h1>Competitions you can actually enter</h1>
+        <p id="profile-line" class="muted"></p>
+      </div>
+
+      <div class="controls" role="search">
+        <input id="q" type="search" placeholder="Search competitions" aria-label="Search competitions">
+        <div class="seg" role="group" aria-label="Where">
+          <button type="button" data-scope="all" aria-pressed="true">All</button>
+          <button type="button" data-scope="india" aria-pressed="false">India</button>
+          <button type="button" data-scope="international" aria-pressed="false">International</button>
+        </div>
+        <select id="sort" aria-label="Sort by">
+          <option value="match">Best match</option>
+          <option value="deadline">Deadline soonest</option>
+        </select>
+      </div>
+
+      <div id="types" class="chips" role="group" aria-label="Type"></div>
+
+      <div class="controls-2">
+        <label class="check"><input id="only-eligible" type="checkbox" checked> Hide ones I can't enter</label>
+        <label class="check"><input id="only-confirmed" type="checkbox"> Only confirmed on official pages</label>
+        <span id="result-count" class="muted"></span>
+      </div>
+
+      <div id="list" class="grid"></div>
+
+      <details id="closed-wrap" class="closed" hidden>
+        <summary>Closed or past <span id="closed-count"></span></summary>
+        <div id="closed-list" class="grid"></div>
+      </details>
+    </section>
+
+    <section id="view-saved" hidden>
+      <div class="hero"><h1>Saved</h1><p class="muted">Competitions you starred.</p></div>
+      <div id="saved-list" class="grid"></div>
+    </section>
+
+    <section id="view-settings" hidden>
+      <div class="hero"><h1>Settings</h1><p class="muted">These decide what shows up and in what order. They are saved on this device only.</p></div>
+      <div class="panel" id="settings-panel"></div>
+      <div class="panel danger">
+        <h2>Reset</h2>
+        <p class="muted">Clears your settings and saved list from this device.</p>
+        <button id="reset" class="btn ghost" type="button">Reset everything</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    Dates last checked <span id="checked"></span> on the organisers' own pages where marked <b>Confirmed</b>.
+    Always check the official page before you apply.
+  </footer>
+
+  <dialog id="welcome" aria-labelledby="welcome-title">
+    <h2 id="welcome-title">Let's find your competitions</h2>
+    <p class="muted">Three quick questions. You can change them any time in Settings.</p>
+    <div id="welcome-form"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data/competitions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
