@@ -107,7 +107,12 @@ input[type="search"]::placeholder { color: #666; }
 .facts dd { margin: 0; }
 .note { margin: 0; font-size: 0.85rem; color: #cfcfcf; border: 1px dashed var(--line2); padding: 8px 10px; border-radius: 10px; }
 
-.card-foot { margin-top: auto; padding-top: 4px; }
+.card-foot { margin-top: auto; padding-top: 4px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.link-btn { border: 0; background: transparent; color: var(--muted); cursor: pointer; font-weight: 600; padding: 8px 4px; text-decoration: underline; text-underline-offset: 4px; transition: color 0.25s; }
+.link-btn:hover { color: #fff; }
+.details { display: grid; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.details.reveal { animation: reveal 0.45s var(--ease) both; }
+.card .blurb { font-size: 0.97rem; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 20px; border-radius: 999px; border: 1px solid #fff; background: #fff; color: #000; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 42px; transition: transform 0.3s var(--ease), background 0.25s, color 0.25s; }
 .btn:hover { transform: translateY(-1px); }
 .btn.ghost { background: transparent; color: #fff; }

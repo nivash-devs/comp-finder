@@ -4,6 +4,7 @@
   const TYPE_LABELS = {
     startup: "Startup", hackathon: "Hackathon", coding: "Coding", research: "Research",
     science: "Science", environment: "Environment", innovation: "Innovation",
+    hardware: "Hardware", gamedev: "Game dev",
   };
   const STATES = [
     "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat",
@@ -283,26 +284,48 @@
       },
     }, saved ? "★" : "☆");
 
+    const primary = TYPE_LABELS[c.types[0]] || c.types[0];
     const badges = el("div", { class: "badges" },
-      el("span", { class: "badge" }, c.scope === "india" ? "India" : "International"),
-      c.types.map((t) => el("span", { class: "badge" }, TYPE_LABELS[t] || t)),
       topIds.has(c.id) && el("span", { class: "badge solid" }, "Top pick"),
       d.inCity && el("span", { class: "badge solid" }, "In your city"),
       d.inState && el("span", { class: "badge solid" }, "In your state"),
-      c.status === "confirmed" ? el("span", { class: "badge" }, "Confirmed") : el("span", { class: "badge dash" }, "Verify first"),
+      el("span", { class: "badge" }, c.scope === "india" ? "India" : "Abroad"),
+      el("span", { class: "badge" }, primary),
+      deadlineBadge(d),
       !d.elig.ok && el("span", { class: "badge red" }, d.elig.why),
-      d.elig.ok && !d.elig.known && el("span", { class: "badge dash" }, "Check age rules"),
-      deadlineBadge(d));
+      c.status !== "confirmed" && el("span", { class: "badge dash" }, "Verify first"));
 
-    const facts = el("dl", { class: "facts" });
-    const add = (k, v) => { if (v) facts.append(el("dt", {}, k), el("dd", {}, v)); };
-    add(c.deadlineLabel || "Deadline", c.deadline ? fmtDate(c.deadline) : null);
-    if (c.opens && d.opensIn > 0) add("Opens", fmtDate(c.opens));
-    add("Team", c.team);
-    add("Where", c.where);
-    add("Who can enter", c.eligibility);
-    add("Cost", c.cost);
-    add("Cost note", c.costNote);
+    const facts = (rows) => {
+      const dl = el("dl", { class: "facts" });
+      for (const [k, v] of rows) if (v) dl.append(el("dt", {}, k), el("dd", {}, v));
+      return dl;
+    };
+    const main = facts([
+      [c.deadline ? (c.deadlineLabel || "Deadline") : "When", c.deadline ? fmtDate(c.deadline) : c.deadlineLabel],
+      ["Team", c.team],
+    ]);
+
+    const panel = el("div", { class: "details", hidden: true },
+      el("p", { class: "blurb" }, c.blurb),
+      facts([
+        ["Where", c.where],
+        ["Who can enter", c.eligibility],
+        ["Opens", c.opens && d.opensIn > 0 ? fmtDate(c.opens) : null],
+        ["Cost", c.cost],
+        ["Type", c.types.map((t) => TYPE_LABELS[t] || t).join(", ")],
+      ]),
+      c.note && el("p", { class: "note" }, c.note));
+
+    const toggle = el("button", {
+      class: "link-btn", type: "button", "aria-expanded": "false",
+      onclick: (e) => {
+        const open = panel.hidden;
+        panel.hidden = !open;
+        e.currentTarget.setAttribute("aria-expanded", String(open));
+        e.currentTarget.textContent = open ? "Less" : "Details";
+        if (open) restart(panel, "reveal");
+      },
+    }, "Details");
 
     return el("article", {
       class: "card" + (animateNext ? " enter" : "") + (topIds.has(c.id) ? " is-top" : "") + (d.closed ? " is-closed" : ""),
@@ -310,11 +333,12 @@
     },
       el("div", { class: "card-head" }, el("div", {}, el("h3", {}, c.name), el("div", { class: "org" }, c.org)), star),
       badges,
-      el("p", { class: "blurb" }, c.blurb),
-      facts,
-      c.note && el("p", { class: "note" }, c.note),
+      el("p", { class: "blurb" }, c.short),
+      main,
+      panel,
       el("div", { class: "card-foot" },
-        el("a", { class: "btn", href: link, target: "_blank", rel: "noopener noreferrer" }, c.link ? "Official page ↗" : "Search for it ↗")));
+        el("a", { class: "btn", href: link, target: "_blank", rel: "noopener noreferrer" }, c.link ? "Official page ↗" : "Search for it ↗"),
+        toggle));
   }
 
   // ---------- find ----------
@@ -350,7 +374,7 @@
       if (f.types.size && !c.types.some((t) => f.types.has(t))) return false;
       if (f.onlyConfirmed && c.status !== "confirmed") return false;
       if (f.onlyEligible && !d.elig.ok) return false;
-      if (q && !(c.name + " " + c.org + " " + c.blurb).toLowerCase().includes(q)) return false;
+      if (q && !(c.name + " " + c.org + " " + c.short + " " + c.blurb).toLowerCase().includes(q)) return false;
       return true;
     });
     const open = matches.filter((d) => !d.closed);

@@ -23,5 +23,7 @@ Use `status: "confirmed"` only when you read the dates on the organiser's own pa
 
 ## Not done yet
 
-- Codeavour, Kreativity League, robotics leagues (Avishkaar, VEX India, FTC India, Technoxian) and Innovation Challenge (LPU) are on the research list but not added, because their dates are unconfirmed.
-- Some entries have no official link yet and show a search link instead.
+- Left out because no official page or 2027 date could be confirmed: Junior Make-A-Thon (IIT Madras), Jacobs Teen Innovation Challenge, Kreativity League, Smart India Hackathon Junior, INOI, VEX India, Avishkaar, Innovation Challenge (LPU).
+- Technoxian's school stage for this cycle has closed.
+- Hack Club's hardware hackathon series "Uplink" (US, Feb 20 – Mar 28 2027) is not added yet because its own page hasn't been opened.
+- Every entry links to the organiser's own page. Third-party listings are never used as links.
