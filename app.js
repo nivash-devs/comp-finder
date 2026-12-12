@@ -1,7 +1,6 @@
 (() => {
   "use strict";
 
-  const STORE = "compfinder.v1";
   const TYPE_LABELS = {
     startup: "Startup", hackathon: "Hackathon", coding: "Coding", research: "Research",
     science: "Science", environment: "Environment", innovation: "Innovation",
@@ -21,18 +20,12 @@
   const DEFAULTS = { age: null, country: "India", state: "", city: "", pref: 50, saved: [] };
   const REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // ---------- storage ----------
-  function load() {
-    try {
-      const raw = JSON.parse(localStorage.getItem(STORE) || "{}");
-      return { ...DEFAULTS, ...raw, saved: Array.isArray(raw.saved) ? raw.saved : [] };
-    } catch {
-      return { ...DEFAULTS };
-    }
-  }
-  function save() {
-    try { localStorage.setItem(STORE, JSON.stringify(s)); } catch { /* private mode */ }
-  }
+  // ---------- state ----------
+  // Nothing is written to the browser. Answers and saved stars live in memory
+  // and are gone when the page is reloaded. To persist again, restore a
+  // localStorage read in load() and a write in save().
+  const load = () => ({ ...DEFAULTS, saved: [] });
+  const save = () => {};
   let s = load();
 
   // ---------- tiny DOM helper (no innerHTML) ----------
@@ -464,8 +457,7 @@
       if (open) restart(more, "more");
     });
     $("reset").addEventListener("click", () => {
-      if (!confirm("Clear your settings and saved list from this device?")) return;
-      try { localStorage.removeItem(STORE); } catch { /* ignore */ }
+      if (!confirm("Clear your answers and saved list?")) return;
       s = load();
       start();
     });

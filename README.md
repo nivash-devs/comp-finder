@@ -10,7 +10,7 @@ npx serve .
 
 ## How it works
 
-- **Settings** (age, country/state, domestic ↔ international slider) are saved in the browser's `localStorage`. Nothing leaves the device.
+- **Settings** (age, country, state, city, domestic or international) are kept in memory only. Nothing is saved in the browser, so every reload starts the setup again. To bring saving back, restore the `localStorage` read and write in `load()` and `save()` in `app.js`.
 - The slider only changes the **order**. The India / International buttons are the hard filter.
 - Competitions with a known age or class limit that you don't meet are hidden (toggle in the filter bar). If the limit isn't known, the card says "Check age rules" instead of guessing.
 - Class is estimated as `age - 5`, with one class of slack either way.
