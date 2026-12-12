@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
   <title>CompFinder · competitions for school students</title>
-  <meta name="description" content="Find competitions you can actually enter, matched to your age, location and whether you prefer domestic or international.">
+  <meta name="description" content="Find competitions you can actually enter, matched to your age, location and domestic or international preference.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="top">
     <div class="wrap top-row">
-      <a class="brand" href="#find" aria-label="CompFinder home">
-        <span class="logo" aria-hidden="true">◎</span> CompFinder
-      </a>
+      <a class="brand" href="#find" aria-label="CompFinder home"><span class="logo" aria-hidden="true"></span>CompFinder</a>
       <nav aria-label="Main">
         <a href="#find" data-route="find">Find</a>
         <a href="#saved" data-route="saved">Saved <span id="saved-count" class="count" hidden></span></a>
@@ -22,33 +22,38 @@
   </header>
 
   <main class="wrap">
-    <section id="view-find" hidden>
+    <section id="view-find" class="view" hidden>
       <div class="hero">
-        <h1>Competitions you can actually enter</h1>
+        <h1>Your competitions</h1>
         <p id="profile-line" class="muted"></p>
       </div>
 
-      <div class="controls" role="search">
-        <input id="q" type="search" placeholder="Search competitions" aria-label="Search competitions">
-        <div class="seg" role="group" aria-label="Where">
-          <button type="button" data-scope="all" aria-pressed="true">All</button>
-          <button type="button" data-scope="india" aria-pressed="false">India</button>
-          <button type="button" data-scope="international" aria-pressed="false">International</button>
+      <div class="bar">
+        <div class="controls" role="search">
+          <input id="q" type="search" placeholder="Search" aria-label="Search competitions">
+          <div class="seg" role="group" aria-label="Where">
+            <button type="button" data-scope="all" aria-pressed="true">All</button>
+            <button type="button" data-scope="india" aria-pressed="false">India</button>
+            <button type="button" data-scope="international" aria-pressed="false">Abroad</button>
+          </div>
+          <button id="more-btn" class="pill-btn" type="button" aria-expanded="false" aria-controls="more">Filters</button>
         </div>
-        <select id="sort" aria-label="Sort by">
-          <option value="match">Best match</option>
-          <option value="deadline">Deadline soonest</option>
-        </select>
+        <div id="more" class="more" hidden>
+          <div id="types" class="chips" role="group" aria-label="Type"></div>
+          <div class="controls-2">
+            <label class="check"><input id="only-eligible" type="checkbox" checked> Hide ones I can't enter</label>
+            <label class="check"><input id="only-confirmed" type="checkbox"> Confirmed only</label>
+            <label class="check sort">Sort
+              <select id="sort" aria-label="Sort by">
+                <option value="match">Best match</option>
+                <option value="deadline">Deadline soonest</option>
+              </select>
+            </label>
+          </div>
+        </div>
       </div>
 
-      <div id="types" class="chips" role="group" aria-label="Type"></div>
-
-      <div class="controls-2">
-        <label class="check"><input id="only-eligible" type="checkbox" checked> Hide ones I can't enter</label>
-        <label class="check"><input id="only-confirmed" type="checkbox"> Only confirmed on official pages</label>
-        <span id="result-count" class="muted"></span>
-      </div>
-
+      <p id="result-count" class="muted count-line"></p>
       <div id="list" class="grid"></div>
 
       <details id="closed-wrap" class="closed" hidden>
@@ -57,32 +62,34 @@
       </details>
     </section>
 
-    <section id="view-saved" hidden>
+    <section id="view-saved" class="view" hidden>
       <div class="hero"><h1>Saved</h1><p class="muted">Competitions you starred.</p></div>
       <div id="saved-list" class="grid"></div>
     </section>
 
-    <section id="view-settings" hidden>
-      <div class="hero"><h1>Settings</h1><p class="muted">These decide what shows up and in what order. They are saved on this device only.</p></div>
-      <div class="panel" id="settings-panel"></div>
-      <div class="panel danger">
-        <h2>Reset</h2>
-        <p class="muted">Clears your settings and saved list from this device.</p>
+    <section id="view-settings" class="view" hidden>
+      <div class="hero"><h1>Settings</h1><p class="muted">Saved on this device only.</p></div>
+      <div id="settings-panel"></div>
+      <div class="reset">
         <button id="reset" class="btn ghost" type="button">Reset everything</button>
       </div>
     </section>
   </main>
 
   <footer class="wrap foot">
-    Dates last checked <span id="checked"></span> on the organisers' own pages where marked <b>Confirmed</b>.
+    Dates last checked <span id="checked"></span>. Only cards marked <b>Confirmed</b> were read on the organiser's own page.
     Always check the official page before you apply.
   </footer>
 
-  <dialog id="welcome" aria-labelledby="welcome-title">
-    <h2 id="welcome-title">Let's find your competitions</h2>
-    <p class="muted">Three quick questions. You can change them any time in Settings.</p>
-    <div id="welcome-form"></div>
-  </dialog>
+  <!-- one-question-at-a-time flow -->
+  <div id="onboard" class="onboard" hidden role="dialog" aria-modal="true" aria-label="Set up CompFinder">
+    <div class="ob-progress" aria-hidden="true"><div id="ob-bar" class="ob-bar"></div></div>
+    <div class="ob-head">
+      <span class="ob-brand"><span class="logo" aria-hidden="true"></span>CompFinder</span>
+      <button id="ob-back" class="ob-back" type="button" hidden>← Back</button>
+    </div>
+    <div id="ob-stage" class="ob-stage" aria-live="polite"></div>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 

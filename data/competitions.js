@@ -10,7 +10,7 @@
 //   opens         "YYYY-MM-DD" if submissions have not opened yet
 //   format        "online" | "in-person" | "hybrid"
 //   where         one line about where the final / event happens
-//   place         { state } of the in-person event in India, used for the "in your state" badge
+//   place         { state, city } of the in-person event in India, used for the "in your state / city" badges
 //   status        "confirmed" (read on the organiser's own page) | "check" (verify before relying on it)
 //   link          official page, or null (then a search link is shown)
 
@@ -32,7 +32,7 @@ window.COMPETITIONS = [
     deadlineLabel: "Round 1 due",
     format: "hybrid",
     where: "Online rounds · Final Jan 29–31 2027, Bengaluru (Mesa pays stay and food, not travel)",
-    place: { state: "Karnataka" },
+    place: { state: "Karnataka", city: "Bengaluru" },
     cost: null,
     link: "https://www.mesaschool.co/",
     status: "confirmed",
@@ -52,7 +52,7 @@ window.COMPETITIONS = [
     deadlineLabel: "Round 1 abstract due",
     format: "in-person",
     where: "Semifinal Feb 6 · Final Feb 7 2027, IIT Kharagpur",
-    place: { state: "West Bengal" },
+    place: { state: "West Bengal", city: "Kharagpur" },
     cost: null,
     costNote: "7th edition fee was ₹400 per member. Check the 8th.",
     link: "https://yip.iitkgp.ac.in/",
@@ -93,7 +93,7 @@ window.COMPETITIONS = [
     deadlineLabel: "Apply by",
     format: "in-person",
     where: "Screening test Jan 18–24 · Interviews Jan 28–Feb 5 · On campus Bengaluru Apr 1–Jun 11",
-    place: { state: "Karnataka" },
+    place: { state: "Karnataka", city: "Bengaluru" },
     cost: "Free",
     link: "https://prayoga.org.in/programs",
     status: "check",
@@ -196,7 +196,7 @@ window.COMPETITIONS = [
     deadlineLabel: "Listed for Jan 2–6 (unconfirmed)",
     format: "in-person",
     where: "IIT Madras, Chennai",
-    place: { state: "Tamil Nadu" },
+    place: { state: "Tamil Nadu", city: "Chennai" },
     cost: null,
     link: null,
     status: "check",
